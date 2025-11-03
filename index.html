@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Audit Workflow - Interactive Infographic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .sidebar {
+            width: 20%;
+            background: linear-gradient(to bottom, #1a3a5f, #2c5282);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .content {
+            width: 80%;
+            padding: 30px;
+            background-color: white;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .header h1 {
+            color: #2c5282;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .phase-list {
+            list-style-type: none;
+            margin-top: 20px;
+        }
+        
+        .phase-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid transparent;
+        }
+        
+        .phase-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .phase-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid #63b3ed;
+        }
+        
+        .phase-number {
+            background-color: #63b3ed;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .phase-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .phase-content.active {
+            display: block;
+        }
+        
+        .phase-title {
+            color: #2c5282;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .phase-objective {
+            background-color: #ebf8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #63b3ed;
+        }
+        
+        .phase-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            background-color: #f7fafc;
+            padding: 15px;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 150px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-top: 3px solid #2c5282;
+        }
+        
+        .step h4 {
+            color: #2c5282;
+            margin-bottom: 8px;
+        }
+        
+        .phase-narrative {
+            background-color: #f0fff4;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #48bb78;
+        }
+        
+        .phase-narrative h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .workflow-diagram {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .workflow-diagram img {
+            max-width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .standards {
+            background-color: #fffaf0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 14px;
+            border-left: 4px solid #ed8936;
+        }
+        
+        .checklist-container {
+            margin-top: 40px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .checklist-title {
+            color: #2c5282;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .checklist-category {
+            margin-bottom: 25px;
+        }
+        
+        .checklist-category h4 {
+            color: #2c5282;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid #2c5282;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .checklist-item input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+        
+        .checklist-summary {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4fd;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .checklist-summary button {
+            background-color: #2c5282;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checklist-summary button:hover {
+            background-color: #1a365d;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar, .content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>IT Audit Workflow</h2>
+            <p>Interactive Process Guide</p>
+            <ul class="phase-list">
+                <li class="phase-item active" data-phase="1">
+                    <div class="phase-number">1</div>
+                    <div>Engagement & Planning</div>
+                </li>
+                <li class="phase-item" data-phase="2">
+                    <div class="phase-number">2</div>
+                    <div>ITGC Evaluation</div>
+                </li>
+                <li class="phase-item" data-phase="3">
+                    <div class="phase-number">3</div>
+                    <div>Application Controls</div>
+                </li>
+                <li class="phase-item" data-phase="4">
+                    <div class="phase-number">4</div>
+                    <div>Infrastructure & Security</div>
+                </li>
+                <li class="phase-item" data-phase="5">
+                    <div class="phase-number">5</div>
+                    <div>Reporting Phase</div>
+                </li>
+                <li class="phase-item" data-phase="6">
+                    <div class="phase-number">6</div>
+                    <div>Post-Audit Follow-Up</div>
+                </li>
+                <li class="phase-item" data-phase="7">
+                    <div class="phase-number"><i class="fas fa-clipboard-check"></i></div>
+                    <div>Audit Checklist</div>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <div class="header">
+                <h1>IT Audit Workflow for IT Industry Companies</h1>
+                <p>Prepared by: Taimur Haider - AM UHYMAC | Revised by: Concordio S. Quisaot | Date: 3-Nov-25</p>
+            </div>
+            
+            <div class="workflow-diagram">
+                <img src="https://via.placeholder.com/800x200/2c5282/ffffff?text=IT+Audit+Workflow+Diagram" alt="IT Audit Workflow Diagram">
+            </div>
+            
+            <!-- Phase 1 Content -->
+            <div class="phase-content active" id="phase-1">
+                <h2 class="phase-title">1. Engagement and Planning Phase</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To define the audit scope, objectives, and risk areas. This phase is governed by ISA 300 (Planning an Audit of Financial Statements) and ISA 315 (Identifying and Assessing the Risks of Material Misstatement).</p>
+                </div>
+                
+                <div class="phase-steps">
+                    <div class="step">
+                        <h4>Understand IT Environment</h4>
+                        <p>Gain comprehensive understanding of the organization's IT structure, applications, and data flows.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Identify Key Systems</h4>
+                        <p>Determine which systems are critical to financial reporting and business operations.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Define Audit Scope</h4>
+                        <p>Establish boundaries and focus areas for the audit based on risk assessment.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Develop IT Audit Plan</h4>
+                        <p>Create a detailed plan addressing potential risks related to IT governance and data integrity.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Obtain Management Approval</h4>
+                        <p>Secure formal approval from management before proceeding with the audit.</p>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Narrative</h4>
+                    <p>During this initial stage, auditors conduct preliminary meetings with key stakeholders to understand the organization's IT landscape. They document the IT governance framework, identify systems that support financial reporting, and assess inherent risks. The outcome is a comprehensive audit plan that outlines the approach, timeline, and resources required for the audit engagement.</p>
+                </div>
+                
+                <div class="standards">
+                    <strong>Relevant Standards:</strong> ISA 300, ISA 315
+                </div>
+            </div>
+            
+            <!-- Phase 2 Content -->
+            <div class="phase-content" id="phase-2">
+                <h2 class="phase-title">2. IT General Controls (ITGC) Evaluation</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To assess the effectiveness of IT general controls supporting data reliability and integrity. This aligns with ISA 330 (Responses to Assessed Risks) principles.</p>
+                </div>
+                
+                <div class="phase-steps">
+                    <div class="step">
+                        <h4>Access Controls</h4>
+                        <p>Review user access rights, password policies, and authentication mechanisms.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Change Management</h4>
+                        <p>Evaluate procedures for system changes, updates, and modifications.</p>
+                    </div>
+                    <div class="step">
+                        <h4>System Operations</h4>
+                        <p>Assect daily operations, monitoring, and maintenance procedures.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Backup & Recovery</h4>
+                        <p>Verify data backup processes and disaster recovery capabilities.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Incident Management</h4>
+                        <p>Review procedures for identifying, reporting, and resolving security incidents.</p>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Narrative</h4>
+                    <p>IT General Controls form the foundation of an organization's control environment. Auditors examine policies, procedures, and technical controls that ensure the proper functioning of IT systems. Weaknesses in ITGCs can significantly impact financial data reliability, system availability, and data security. The evaluation includes reviewing documentation, conducting interviews, and performing tests to validate control effectiveness.</p>
+                </div>
+                
+                <div class="standards">
+                    <strong>Relevant Standards:</strong> ISA 330
+                </div>
+            </div>
+            
+            <!-- Phase 3 Content -->
+            <div class="phase-content" id="phase-3">
+                <h2 class="phase-title">3. Application Controls Testing</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To verify the effectiveness of controls embedded within key business applications. Relevant standards: ISA 500 (Audit Evidence) and ISA 330.</p>
+                </div>
+                
+                <div class="phase-steps">
+                    <div class="step">
+                        <h4>Input Controls</h4>
+                        <p>Test data validation, authorization, and accuracy checks at data entry points.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Processing Controls</h4>
+                        <p>Verify calculations, business rules, and transaction processing accuracy.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Output Controls</h4>
+                        <p>Assess report generation, distribution, and reconciliation procedures.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Interface Controls</h4>
+                        <p>Review data exchange controls between interconnected systems.</p>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Narrative</h4>
+                    <p>Application controls are specific to individual software applications and help ensure complete and accurate processing of transactions. Auditors test these controls by examining system configurations, reviewing transaction logs, and performing sample testing. In IT companies, special attention is given to software development systems, billing applications, and user access management systems where application controls are critical for business operations.</p>
+                </div>
+                
+                <div class="standards">
+                    <strong>Relevant Standards:</strong> ISA 500, ISA 330
+                </div>
+            </div>
+            
+            <!-- Phase 4 Content -->
+            <div class="phase-content" id="phase-4">
+                <h2 class="phase-title">4. IT Infrastructure and Security Review</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To ensure IT infrastructure supports secure, stable, and efficient operations.</p>
+                </div>
+                
+                <div class="phase-steps">
+                    <div class="step">
+                        <h4>Network Security</h4>
+                        <p>Evaluate firewalls, intrusion detection systems, and network segmentation.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Server Configuration</h4>
+                        <p>Review server hardening, access controls, and system configurations.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Patch Management</h4>
+                        <p>Assess vulnerability management and software update processes.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Data Protection</h4>
+                        <p>Verify encryption, data classification, and privacy controls.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Physical Security</h4>
+                        <p>Review data center access controls and environmental protections.</p>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Narrative</h4>
+                    <p>This phase involves a comprehensive review of the organization's technical infrastructure. Auditors examine network architecture, server configurations, security controls, and data protection mechanisms. The assessment ensures that the infrastructure can support business continuity requirements and complies with relevant security frameworks and regulations. Findings from this review help identify vulnerabilities that could impact system availability, data confidentiality, or operational stability.</p>
+                </div>
+                
+                <div class="standards">
+                    <strong>Relevant Standards:</strong> Industry best practices and security frameworks
+                </div>
+            </div>
+            
+            <!-- Phase 5 Content -->
+            <div class="phase-content" id="phase-5">
+                <h2 class="phase-title">5. Reporting Phase</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To communicate audit findings, risks, and recommendations. This stage follows ISA 260 (Communication with Those Charged with Governance).</p>
+                </div>
+                
+                <div class="phase-steps">
+                    <div class="step">
+                        <h4>Summarize Findings</h4>
+                        <p>Consolidate and prioritize audit observations and control weaknesses.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Classify Risks</h4>
+                        <p>Categorize findings based on risk level and potential impact.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Recommend Actions</h4>
+                        <p>Develop practical recommendations to address identified issues.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Obtain Management Response</h4>
+                        <p>Discuss findings with management and document their action plans.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Finalize Report</h4>
+                        <p>Prepare and distribute the final audit report to stakeholders.</p>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Narrative</h4>
+                    <p>The reporting phase transforms audit observations into actionable insights. Auditors prepare a comprehensive report that highlights control deficiencies, assesses their impact on business objectives, and provides practical recommendations for improvement. Each finding is rated based on its potential effect on data integrity, confidentiality, and availability. The report serves as a communication tool between auditors and management, facilitating informed decision-making about risk mitigation strategies.</p>
+                </div>
+                
+                <div class="standards">
+                    <strong>Relevant Standards:</strong> ISA 260
+                </div>
+            </div>
+            
+            <!-- Phase 6 Content -->
+            <div class="phase-content" id="phase-6">
+                <h2 class="phase-title">6. Post-Audit and Follow-Up Phase</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To verify that management has implemented the recommended corrective actions.</p>
+                </div>
+                
+                <div class="phase-steps">
+                    <div class="step">
+                        <h4>Review Corrective Actions</h4>
+                        <p>Assess management's progress in implementing audit recommendations.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Perform Re-testing</h4>
+                        <p>Conduct follow-up testing to validate the effectiveness of implemented controls.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Update Risk Register</h4>
+                        <p>Modify risk assessments based on control improvements.</p>
+                    </div>
+                    <div class="step">
+                        <h4>Continuous Improvement</h4>
+                        <p>Identify opportunities to enhance the audit process for future engagements.</p>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Narrative</h4>
+                    <p>The post-audit phase ensures that the audit process delivers tangible value by verifying that management has addressed identified control weaknesses. Auditors track the implementation of corrective actions, perform follow-up testing, and update risk assessments accordingly. This phase closes the audit cycle while reinforcing a culture of continuous improvement. It provides assurance that risks are being effectively managed and demonstrates the ongoing commitment to strengthening the organization's control environment.</p>
+                </div>
+                
+                <div class="standards">
+                    <strong>Relevant Standards:</strong> Internal quality assurance standards
+                </div>
+            </div>
+            
+            <!-- Checklist Content -->
+            <div class="phase-content" id="phase-7">
+                <h2 class="phase-title">IT Audit Checklist</h2>
+                
+                <div class="phase-objective">
+                    <h3>Objective</h3>
+                    <p>To provide a comprehensive checklist for IT auditors to ensure all critical areas are reviewed during the audit process.</p>
+                </div>
+                
+                <div class="checklist-container">
+                    <h3 class="checklist-title">IT General Controls Checklist</h3>
+                    
+                    <div class="checklist-category">
+                        <h4>Access Controls</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item1">
+                            <label for="item1">User access rights are reviewed and updated regularly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item2">
+                            <label for="item2">Password policies enforce complexity and regular changes</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item3">
+                            <label for="item3">Terminated employee access is promptly revoked</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item4">
+                            <label for="item4">Privileged access is limited and monitored</label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-category">
+                        <h4>Change Management</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item5">
+                            <label for="item5">Formal change management process is documented and followed</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item6">
+                            <label for="item6">Emergency changes are properly documented and reviewed</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item7">
+                            <label for="item7">System changes are tested before implementation</label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-category">
+                        <h4>Backup and Recovery</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item8">
+                            <label for="item8">Regular backups are performed according to policy</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item9">
+                            <label for="item9">Backup restoration tests are conducted periodically</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item10">
+                            <label for="item10">Offsite storage of backup media is secured</label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-category">
+                        <h4>Network Security</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item11">
+                            <label for="item11">Firewall rules are reviewed and updated regularly</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item12">
+                            <label for="item12">Intrusion detection/prevention systems are in place</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item13">
+                            <label for="item13">Network segmentation is implemented appropriately</label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-category">
+                        <h4>Physical Security</h4>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item14">
+                            <label for="item14">Data center access is restricted and monitored</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="item15">
+                            <label for="item15">Environmental controls (temperature, humidity) are maintained</label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-summary">
+                        <div>
+                            <strong>Checklist Progress: <span id="progress">0</span>% completed</strong>
+                        </div>
+                        <button id="reset-checklist">Reset Checklist</button>
+                    </div>
+                </div>
+                
+                <div class="phase-narrative">
+                    <h4>Instructions</h4>
+                    <p>Use this checklist during the IT audit to ensure all critical control areas are reviewed. Check each item as it is completed during the audit process. The progress indicator will show the overall completion percentage of the checklist.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phaseItems = document.querySelectorAll('.phase-item');
+            const phaseContents = document.querySelectorAll('.phase-content');
+            const checklistItems = document.querySelectorAll('.checklist-item input');
+            const progressElement = document.getElementById('progress');
+            const resetButton = document.getElementById('reset-checklist');
+            
+            // Phase navigation
+            phaseItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const phaseId = this.getAttribute('data-phase');
+                    
+                    // Remove active class from all items and contents
+                    phaseItems.forEach(i => i.classList.remove('active'));
+                    phaseContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked item and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(`phase-${phaseId}`).classList.add('active');
+                });
+            });
+            
+            // Checklist functionality
+            function updateProgress() {
+                const totalItems = checklistItems.length;
+                const checkedItems = document.querySelectorAll('.checklist-item input:checked').length;
+                const progress = Math.round((checkedItems / totalItems) * 100);
+                progressElement.textContent = progress;
+            }
+            
+            checklistItems.forEach(item => {
+                item.addEventListener('change', updateProgress);
+            });
+            
+            resetButton.addEventListener('click', function() {
+                checklistItems.forEach(item => {
+                    item.checked = false;
+                });
+                updateProgress();
+            });
+            
+            // Initialize progress
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
